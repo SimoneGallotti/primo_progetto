@@ -108,4 +108,51 @@
         {% endfor %}
     </ul>
 
+    <h3>16. Articoli pubblicati a gennaio 2023</h3>
+    <ul>
+        {% for articolo in articoli_mese_anno %}
+            <li>{{ articolo.titolo }} ({{ articolo.data }})</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>17. Giornalisti con almeno un articolo con più di 100 visualizzazioni</h3>
+    <ul>
+        {% for giornalista in giornalisti_con_articoli_popolari %}
+            <li>{{ giornalista }}</li>
+        {% empty %}
+            <li>Nessun giornalista trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>18. Articoli con condizione AND (giornalista nato dopo il 1990 e &ge; 50 visualizzazioni)</h3>
+    <ul>
+        {% for articolo in articoli_con_and %}
+            <li>{{ articolo.titolo }} - {{ articolo.giornalista }} ({{ articolo.visualizzazioni }} visualizzazioni)</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>19. Articoli con condizione OR (giornalista nato dopo il 1990 oppure &le; 50 visualizzazioni)</h3>
+    <ul>
+        {% for articolo in articoli_con_or %}
+            <li>{{ articolo.titolo }} - {{ articolo.giornalista }} ({{ articolo.visualizzazioni }} visualizzazioni)</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>20. Articoli con condizione NOT / exclude (giornalista non nato prima del 1990)</h3>
+    <ul>
+        {% for articolo in articoli_con_not %}
+            <li>{{ articolo.titolo }} - {{ articolo.giornalista }} ({{ articolo.giornalista.anno_di_nascita }})</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+
+
 {% endblock %}
